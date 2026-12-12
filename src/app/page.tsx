@@ -27,7 +27,7 @@ export default function Home() {
   return (
     <main>
       <nav className={`nav ${scrolled ? "nav-solid" : ""}`}>
-        <a className="brand" href="#home" aria-label="Zuvera home"><span className="brand-mark">Z</span><span>ZUVERA<small>LUXURY SUITES</small></span></a>
+        <a className="brand" href="#home" aria-label="Zuvera home"><span className="brand-mark">Z</span><span>ZUVERA<small>SUITES</small></span></a>
         <div className={`nav-links ${menuOpen ? "open" : ""}`}>
           {["Stay", "Facilities", "Dining", "Experiences", "Gallery", "Contact"].map((item) => <a key={item} href={`#${item.toLowerCase()}`} onClick={() => setMenuOpen(false)}>{item}</a>)}
         </div>
@@ -45,7 +45,7 @@ export default function Home() {
           <div className="hero-actions"><a href="#booking" className="button gold">Reserve your stay <span>↗</span></a><a href="#stay" className="text-link light-link">Explore the hotel <span>↓</span></a></div>
         </div>
         <div className="hero-index"><span>0{slide + 1}</span><i />04</div>
-        <div className="hero-caption">ZUVERA LUXURY SUITES <span>·</span> UDAIPUR, INDIA</div>
+        <div className="hero-caption">ZUVERA SUITES <span>·</span> UDAIPUR, INDIA</div>
       </section>
 
       <section className="booking-wrap" id="booking">
@@ -82,7 +82,7 @@ export default function Home() {
 
       <section className="final-cta" style={{backgroundImage:`url(${photos.hero})`}}><div className="final-overlay"/><div><p className="eyebrow light">We’ll be expecting you</p><h2>Your extraordinary<br /><i>escape awaits.</i></h2><p>Hospitality designed around you.</p><a href="#booking" className="button gold">Reserve your stay <span>↗</span></a></div></section>
 
-      <footer id="contact"><div className="footer-top"><a className="brand footer-brand" href="#home"><span className="brand-mark">Z</span><span>ZUVERA<small>LUXURY SUITES</small></span></a><p>Quietly extraordinary.<br />Always entirely yours.</p><div className="footer-contact"><span>FIND YOUR WAY</span><p>Lake Pichola, Udaipur<br />Rajasthan 313001, India</p><a href="mailto:reservations@zuverasuites.com">reservations@zuverasuites.com</a><a href="tel:+912944550000">+91 294 455 0000</a></div><div className="footer-links"><span>EXPLORE</span><a href="#stay">The residences</a><a href="#facilities">The experience</a><a href="#dining">Dining</a><a href="#gallery">Gallery</a></div><div className="newsletter"><span>A LETTER FROM ZUVERA</span><p>Occasional notes, considered invitations.</p><form onSubmit={(e)=>e.preventDefault()}><input type="email" placeholder="Your email address" aria-label="Your email address"/><button aria-label="Subscribe">↗</button></form></div></div><div className="footer-bottom"><span>© 2026 ZUVERA LUXURY SUITES</span><span>PRIVACY　　TERMS　　INSTAGRAM</span><span>MADE WITH INTENTION</span></div></footer>
+      <footer id="contact"><div className="footer-top"><a className="brand footer-brand" href="#home"><span className="brand-mark">Z</span><span>ZUVERA<small>SUITES</small></span></a><p>Quietly extraordinary.<br />Always entirely yours.</p><div className="footer-contact"><span>FIND YOUR WAY</span><p>Lake Pichola, Udaipur<br />Rajasthan 313001, India</p><a href="mailto:reservations@zuverasuites.com">reservations@zuverasuites.com</a><a href="tel:+912944550000">+91 294 455 0000</a></div><div className="footer-links"><span>EXPLORE</span><a href="#stay">The residences</a><a href="#facilities">The experience</a><a href="#dining">Dining</a><a href="#gallery">Gallery</a></div><div className="newsletter"><span>A LETTER FROM ZUVERA</span><p>Occasional notes, considered invitations.</p><form onSubmit={(e)=>e.preventDefault()}><input type="email" placeholder="Your email address" aria-label="Your email address"/><button aria-label="Subscribe">↗</button></form></div></div><div className="footer-bottom"><span>© 2026 ZUVERA SUITES</span><span>PRIVACY　　TERMS　　INSTAGRAM</span><span>MADE WITH INTENTION</span></div></footer>
       <a className="mobile-book" href="#booking">Reserve your stay <span>↗</span></a>
     </main>
   );
