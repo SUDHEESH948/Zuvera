@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Zuvera Suites | A Refined Stay in Udaipur",
-  description: "Discover Zuvera Suites: thoughtfully designed rooms, warm hospitality and memorable stays in Udaipur.",
+  title: "Zuwera Suites | A Refined Stay in Udaipur",
+  description: "Discover Zuwera Suites: thoughtfully designed rooms, warm hospitality and memorable stays in Udaipur.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
