@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Aurelia Private Reserve | A Sanctuary in Udaipur",
-  description: "Discover a world of refined luxury, exceptional comfort and unforgettable moments at Aurelia Private Reserve, Udaipur.",
+  title: "Zuvera Luxury Suites | A Refined Stay in Udaipur",
+  description: "Discover Zuvera Luxury Suites: thoughtfully designed rooms, warm hospitality and memorable stays in Udaipur.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
