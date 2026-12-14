@@ -16,6 +16,7 @@ export default function Home() {
   const [available, setAvailable] = useState(false);
   const [slide, setSlide] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [bookingOpen, setBookingOpen] = useState(false);
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 48);
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -24,7 +25,10 @@ export default function Home() {
   }, []);
   const slides = [photos.hero, photos.nature, photos.pool, photos.villa];
   return (
-    <main>
+    <main onClick={(event) => {
+      const target = event.target;
+      if (target instanceof Element && target.closest('a[href="#booking"]')) setBookingOpen(true);
+    }}>
       <nav className={`nav ${scrolled ? "nav-solid" : ""}`}>
         <a className="brand" href="#home" aria-label="Zuwera home"><span className="brand-mark">Z</span><span>ZUWERA<small>SUITES</small></span></a>
         <div className={`nav-links ${menuOpen ? "open" : ""}`}>
@@ -48,7 +52,10 @@ export default function Home() {
       </section>
 
       <section className="booking-wrap" id="booking">
-        <form className="booking" onSubmit={(e) => { e.preventDefault(); setAvailable(true); }}>
+        <button className="booking-toggle" type="button" aria-expanded={bookingOpen} aria-controls="booking-form" onClick={() => setBookingOpen((open) => !open)}>
+          <span>Plan your stay</span><span aria-hidden="true">{bookingOpen ? "−" : "⌄"}</span>
+        </button>
+        <form id="booking-form" className={`booking ${bookingOpen ? "booking-open" : ""}`} onSubmit={(e) => { e.preventDefault(); setAvailable(true); }}>
           <label><span>CHECK IN</span><input aria-label="Check-in date" type="date" required defaultValue="2026-12-20" /></label>
           <label><span>CHECK OUT</span><input aria-label="Check-out date" type="date" required defaultValue="2026-12-23" /></label>
           <label><span>GUESTS</span><select aria-label="Guests" defaultValue="2"><option value="1">1 guest</option><option value="2">2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option></select></label>
