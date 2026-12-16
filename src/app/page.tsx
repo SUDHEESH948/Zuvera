@@ -1,6 +1,7 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useState } from "react";
+import { LocationConnectivitySection } from "@/components/LocationConnectivitySection";
 
 const photos = {
   hero: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2200&q=85",
@@ -77,6 +78,8 @@ export default function Home() {
       </section>
 
       <section className="facilities" id="facilities"><div className="facility-photo" style={{backgroundImage:`url(${photos.pool})`}}/><div className="facility-overlay"/><div className="facility-content"><p className="eyebrow light">Exceptional in every detail</p><h2>Time, beautifully<br /><i>well spent.</i></h2><p>From a refreshing swim to quiet moments in your suite, enjoy thoughtful comforts throughout your stay.</p><a className="text-link light-link" href="#gallery">Explore our facilities <span>↗</span></a></div><div className="facility-stamp">A PLACE TO<br />RETURN TO YOURSELF <span>✳</span></div></section>
+
+      <LocationConnectivitySection />
 
       <section className="experiences section-pad" id="experiences"><div className="section-heading"><div><p className="eyebrow">A stay made for you</p><h2>Everything for<br /><i>a memorable stay.</i></h2></div><p className="section-note">Choose a comfortable suite, enjoy the hotel facilities and feel at home from the moment you arrive.</p></div><div className="experience-grid"><a className="experience-card exp-large" href="#rooms"><img src={photos.suite} alt="Comfortable guest suite at Zuwera"/><span className="exp-no">01 — STAY</span><span className="exp-title">Room to rest.<br /><i>Space to unwind.</i> <b>↗</b></span></a><a className="experience-card" href="#facilities"><img src={photos.pool} alt="Hotel swimming pool and relaxing facilities"/><span className="exp-no">02 — UNWIND</span><span className="exp-title">A quieter pace.<br /><i>Poolside comfort.</i> <b>↗</b></span></a><a className="experience-card" href="#booking"><img src={photos.reception} alt="Welcoming hotel reception and lobby"/><span className="exp-no">03 — ARRIVE</span><span className="exp-title">A warm welcome<br /><i>from the start.</i> <b>↗</b></span></a></div></section>
 
