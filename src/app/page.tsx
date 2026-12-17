@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import { LocationConnectivitySection } from "@/components/LocationConnectivitySection";
 
@@ -31,11 +32,19 @@ export default function Home() {
       if (target instanceof Element && target.closest('a[href="#booking"]')) setBookingOpen(true);
     }}>
       <nav className={`nav ${scrolled ? "nav-solid" : ""}`}>
-        <a className="brand" href="#home" aria-label="Zuwera home"><span className="brand-mark">Z</span><span>ZUWERA<small>SUITES</small></span></a>
+        <a className="brand" href="#home" aria-label="Zuwera Suites home">
+          <Image
+            src="/images/zuwera-nav-logo.png"
+            alt="Zuwera Suites"
+            width={692}
+            height={665}
+            priority
+            className="brand-logo"
+          />
+        </a>
         <div className={`nav-links ${menuOpen ? "open" : ""}`}>
           {["Stay", "Facilities", "Booking", "Experiences", "Gallery", "Contact"].map((item) => <a key={item} href={`#${item.toLowerCase()}`} onClick={() => setMenuOpen(false)}>{item}</a>)}
         </div>
-        <a className="nav-book" href="#booking">Reserve your stay <span>↗</span></a>
         <button className="menu-toggle" aria-label="Toggle navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? "×" : "☰"}</button>
       </nav>
 
