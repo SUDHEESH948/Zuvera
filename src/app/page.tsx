@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { LocationConnectivitySection } from "@/components/LocationConnectivitySection";
 
 const photos = {
@@ -23,6 +23,7 @@ const NAV_ITEMS = [
 ];
 
 export default function Home() {
+  const navRef = useRef<HTMLElement>(null);
   const [scrolled, setScrolled] = useState(false);
   const [slide, setSlide] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -39,14 +40,29 @@ export default function Home() {
         }
       }
     };
+    const onPointerDown = (event: MouseEvent) => {
+      if (navRef.current && !navRef.current.contains(event.target as Node)) {
+        setMenuOpen(false);
+      }
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
+    document.addEventListener("mousedown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
     const timer = window.setInterval(() => setSlide((s) => (s + 1) % 4), 7000);
-    return () => { window.removeEventListener("scroll", onScroll); window.clearInterval(timer); };
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      document.removeEventListener("mousedown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+      window.clearInterval(timer);
+    };
   }, []);
   const slides = [photos.hero, photos.nature, photos.pool, photos.villa];
   return (
     <main>
-      <nav className={`nav ${scrolled ? "nav-solid" : ""}`}>
+      <nav ref={navRef} className={`nav ${scrolled ? "nav-solid" : ""}`}>
         <a className="brand" href="#home" aria-label="Zuwera Suites home">
           <Image
             src="/images/zuwera-logo.png"
