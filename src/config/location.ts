@@ -27,7 +27,7 @@ export const HOTEL_LOCATION = {
   headingAccent: "Conveniently Located.",
   description:
     "Experience a comfortable and convenient stay in Kolappuram, with easy access to major transportation hubs, railway stations and nearby cities.",
-  address: "3W6Q+PF3, Kolappuram, Kerala, India.",
+  address: "3W6Q+PF3, NH Kolappuram, Calicut Airport Road, Kerala, India.",
   gpsDms: `11°03'42.4"N 75°56'19.2"E`,
   latitude: 11.0617778,
   longitude: 75.9386667,
